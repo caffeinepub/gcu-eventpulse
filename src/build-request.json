@@ -1,0 +1,408 @@
+{
+  "kind": "build_request",
+  "title": "Implement GCU EventPulse MVP: event dashboard with approvals, venue booking, registrations, QR check-in, and reporting",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a coherent, consistent visual theme for the GCU EventPulse web app (dashboard + student-facing views) using Tailwind + shadcn components: choose a non-blue/non-purple campus-oriented palette, typography scale, spacing, and layout patterns (sidebar + top header), and apply it consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Project Name: GCU EventPulse (Garden City University Event Manager)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary UI surfaces (auth, dashboard overview, event list/detail, create wizard, approvals, venues, registrations, check-in, reports, settings) share a consistent color/typography system",
+        "No default/random styling; buttons, tables, cards, badges, and forms look cohesive",
+        "Theme does not rely on blue/purple as the primary brand colors"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement role-based authentication and authorization using Internet Identity, supporting these roles: Super Admin, Event Manager, Approver, Attendee. Provide a simple admin-only UI to assign roles to principals and to view all registered users.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "The Super Admin (Registrar/IT Dept): Controls system access...",
+          "The Event Manager...",
+          "The Approver...",
+          "The Attendee..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in/out with Internet Identity",
+        "Backend stores user profiles keyed by Principal and includes role(s)",
+        "Unauthorized users cannot access restricted routes (e.g., Approvals requires Approver/Admin)",
+        "Admin can assign/change a user’s role via UI and it persists after refresh"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement core backend data models and APIs for: Venues, Events, Event Approvals, Registrations (RSVPs), Check-ins, Budgets/Expenses, Activity Log entries, Clubs/Societies, and Feedback. Persist all state in the single Motoko actor and expose query/update methods needed by the frontend.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Sample Dashboard Data Structure (JSON)...",
+          "Venue Collision Detection",
+          "Attendance Tracking",
+          "Financial Module",
+          "Clubs & Societies",
+          "Feedback"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Motoko actor exposes typed methods to create/read/update/list each core entity",
+        "Events include status lifecycle: Draft -> Pending Approval -> Approved/Published -> Live -> Completed",
+        "State survives canister upgrades using stable storage patterns appropriate to Motoko (no external DB)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the Dashboard shell with sidebar navigation and routing: Dashboard (Overview), My Events, Calendar, Venue Booking, Approvals (with pending count badge), Reports, Settings. Render role-appropriate navigation items (e.g., Approvals visible to Approver/Admin).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Sidebar Navigation: Dashboard / My Events / Calendar / Venue Booking / Approvals (with a red badge for pending items) / Reports / Settings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sidebar matches the specified items and routes work without full page reloads",
+        "Approvals shows a numeric badge with the count of pending items for the current approver",
+        "Navigation items are hidden/disabled when the user role lacks access"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the Overview module (Home screen) with KPI cards, a monthly calendar widget for confirmed events, and a recent activity log feed based on backend data.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "KPI Cards: Total Active Events, Today's Check-ins, Pending Approvals, Total Budget Used.",
+          "Calendar Widget: A visual monthly view showing confirmed events",
+          "Recent Activity Log: Live feed of registrations or venue approvals."
+        ]
+      },
+      "acceptanceCriteria": [
+        "KPI cards show correct values computed from backend data",
+        "Calendar shows events by date and distinguishes confirmed/approved/published events",
+        "Activity log lists recent actions (e.g., registration created, approval granted, venue booking created) in reverse chronological order"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement Event Creation & Management: a multi-step “Create New Event” wizard for Event Managers/Admin with fields for title, description, banner image, category (Sports/Cultural/Tech), event type (Open/Invite Only/Paid), date/time, venue selection, facilities/equipment requested, and budget request. Allow saving as Draft and submitting for approval.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create New Event Wizard: Details: Title, Description, Banner Image, Category (Sports/Cultural/Tech).",
+          "Type: Open to all, Invite Only, or Paid",
+          "Venue Selection: Real-time checking of venue availability",
+          "Budget Request: Submit estimated costs...",
+          "Event Status: Draft -> Pending Approval -> Approved/Published -> Live -> Completed."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Wizard supports Draft save and later edit",
+        "Submitting transitions status to Pending Approval and creates an approval request record",
+        "Banner image upload is supported with a documented max size and persists (stored in canister or as a stable reference)",
+        "Venue availability feedback is shown during selection based on collision checks"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement the Approval Workflow Engine in the backend and UI: route approvals based on budget threshold rule (IF requested budget > ₹10,000 THEN route to Dean ELSE route to Faculty Coordinator). Provide an Approvals page for approvers to review event proposals, approve/reject with comments, and update event status accordingly.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Logic: IF Event Budget > ₹10,000 THEN Route to Dean ELSE Route to Faculty Coordinator.",
+          "Approver (HOD/Dean): Reviews event proposals and grants permission."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Creating/submitting an event generates the correct next approver role based on requested budget",
+        "Approver can approve or reject; decision is stored with timestamp and optional comment",
+        "Event status updates correctly (e.g., Pending Approval -> Approved/Published or back to Draft/Rejected per defined behavior)",
+        "Approvals list supports filtering by status and shows pending items first"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement Venue Booking and collision detection: maintain a master venue list (Admin-managed) and prevent two events from booking the same venue for overlapping time slots. Provide a Venue Booking page to view conflicts and venue schedules.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Venue Collision Detection",
+          "System must prevent two events from booking \"Auditorium A\" at the same time slot.",
+          "Venue Booking System: View conflicts."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can CRUD venues (name, capacity, facilities)",
+        "Backend rejects event creation/update that causes a venue time overlap for the same venue",
+        "Venue Booking UI shows a schedule view and highlights conflicts or unavailable slots",
+        "At least one automated check is performed server-side (not only client-side)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Audience & CRM: event registrations with a searchable registration list (Name, USN, Department, Semester), CSV export, and bulk in-app reminders (recorded as notification entries) to registrants for a given event.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Registration List: Searchable table of registered students (Name, USN, Department, Semester).",
+          "Bulk Actions: Send Email/SMS reminders to registrants (\"Event starts in 1 hour\").",
+          "Export to Excel button."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Attendees can register/unregister for events according to event type rules (Open/Invite Only/Paid placeholder handled)",
+        "Event managers can view registrations in a table with search/filter",
+        "Export produces a downloadable CSV file compatible with Excel",
+        "Bulk reminders create in-app notification records visible to targeted users (no external SMS/email integration)"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement QR ticketing and attendance tracking: generate a per-registration QR code, provide a “Scanner mode” web view for authorized volunteers/managers to scan QR codes using the device camera, and record check-ins. Provide a Check-in Monitor page showing total scanned check-ins for an event.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Organizer App Mode: Selected volunteers can login ... as \"Scanners.\"",
+          "They scan student QR codes.",
+          "Check-in Monitor: Live count of scanned QR codes at the gate.",
+          "Digital ID & Wallet: Stores the unique student QR code and tickets for registered events."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each successful registration has a scannable QR code (containing a signed/unguessable token or unique check-in id)",
+        "Scanner mode is restricted to authorized roles (Event Manager/Admin/assigned Volunteer)",
+        "Scanning a valid QR marks the registration as checked-in and prevents duplicate check-ins",
+        "Check-in Monitor shows checked-in count and a list of recent check-ins (near-real-time via polling, not WebSockets)"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement Resource & Logistics: allow events to request equipment (Mic, Projector, Podium) and manage volunteers (create volunteers, assign to event, role, and shift time).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Request equipment (Mic, Projector, Podium).",
+          "Volunteer Management: Assign roles to student volunteers and track their shifts."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Event detail includes a Resources tab listing requested equipment and assigned volunteers",
+        "Managers can add/update/remove equipment requests per event",
+        "Managers can assign volunteers with role + shift metadata and view them in a table"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement Financial module: budget request per event (requested/approved amounts in INR), and expense tracking with invoice uploads and line items. Provide an approval/visibility flow so approvers/admin can set approved budget and managers can attach expenses up to the approved amount (with warnings when exceeding).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Budget Request: Submit estimated costs...",
+          "Expense Tracking: Upload bills/invoices against the approved budget for reimbursement workflow."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Event stores budget requested and approved amounts and currency",
+        "Approver/Admin can set approved budget after approval",
+        "Managers can add expenses (amount, description, invoice attachment)",
+        "UI shows totals and warns when expenses exceed approved budget; backend enforces a configurable rule (warn-only or hard-block, choose one and document it)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement Reports module for Admin/Super Admin: basic reporting tables/charts for events by status/category, total registrations, total check-ins, and total budget used over a selected date range.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Reports",
+          "KPI Cards... Total Budget Used",
+          "high-level reporting for Super Admin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Reports page allows selecting a date range",
+        "At least 3 report views are available: events summary, attendance summary, financial summary",
+        "Export of report data to CSV is supported"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Implement student-facing “Mobile app” features as responsive web pages: Campus Feed (scrollable list of upcoming events with posters), event details with register button, a Wallet page showing the user’s QR code(s)/tickets, Clubs & Societies follow pages, and post-event feedback ratings.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Mobile App Features... Campus Feed... Digital ID & Wallet... Clubs & Societies... Feedback: Rate events after attending."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All student-facing pages render well on mobile screen widths (responsive layout)",
+        "Feed lists upcoming/published events with banner/poster and key metadata",
+        "Wallet shows QR tickets for events the user registered for",
+        "Users can follow/unfollow clubs and filter feed by followed clubs",
+        "After an event is Completed (or after check-in), attendees can submit a rating/feedback that is visible to managers in event analytics"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement certificate generation for checked-in attendees: generate a downloadable participation certificate (PDF or image) containing attendee name/USN, event title/date, and a unique certificate id. Certificates must only be available to users who are marked checked-in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Certificate Generation: Auto-generate participation E-certificates based on actual check-in data."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only checked-in registrants can download a certificate for that event",
+        "Certificate includes attendee identity fields and event fields and a unique id",
+        "Generated certificate is reproducible and verifiable from backend data (id maps to record)"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add an in-app notifications center: create/read notification records (e.g., approval requested, event approved/rejected, reminders, event canceled/venue changed). Display unread count in the UI and allow marking notifications as read.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Notifications: Email and In-App notification sent to the approver immediately upon submission.",
+          "Push Notifications: Alerts for \"Event Canceled,\" \"Venue Changed,\" or \"Registration Open.\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting an event for approval creates an in-app notification for the targeted approver role/user",
+        "Users can view a notifications list and mark items read/unread",
+        "Unread count appears in the UI",
+        "No external email/push integration is required; notifications are in-app only"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Seed the app with sample data (venues, a few clubs, and a few example events across categories/statuses) in a way that can be enabled for local development without requiring manual entry.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Sample Dashboard Data Structure (JSON)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When running locally, a developer can enable seeding and see sample venues/clubs/events in the UI",
+        "Seeding does not override existing data unless explicitly reset"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Generate and include required static image assets for the app (logo, default event banner, and category icons) and render them from the frontend as static assets (not served through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Banner Image",
+          "Campus Feed: ... event posters"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required generated images are placed under frontend/public/assets/generated and referenced in UI",
+        "If an event has no uploaded banner, the default banner is used",
+        "Category icons appear anywhere categories are listed (e.g., wizard, event cards)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use React + TypeScript + Tailwind + shadcn UI + React Query on the frontend",
+    "Do not edit files under frontend/src/components/ui or other immutablePaths listed in SYSTEM_CONTEXT; compose them instead",
+    "Backend must be a single Motoko actor (no additional backend services)",
+    "Do not implement WebSockets/Socket.io; implement near-real-time views using polling via React Query",
+    "Do not implement external email/SMS or push notification delivery; implement in-app notifications only",
+    "Only Internet Identity is supported for authentication (no third-party auth)",
+    "Do not use external databases; persist in canister state"
+  ],
+  "nonGoals": [
+    "Native mobile app implementation in Flutter (deliver responsive web experiences instead)",
+    "AWS/Firebase hosting setup",
+    "PostgreSQL schema or any external DB setup",
+    "Twilio/SMTP/SendGrid email or SMS integration",
+    "True real-time sync using sockets",
+    "Integration with WhatsApp communication",
+    "Full payment gateway implementation for paid events beyond placeholders/UX stubs (unless explicitly requested later)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "University event management logo mark with the text \"GCU EventPulse\" (gcu-eventpulse-logo.dim_512x512.png)",
+      "Wide default event banner with abstract campus-themed shapes in warm tones (default-event-banner.dim_1600x600.png)",
+      "Simple line icon for Sports category (icon-sports.dim_128x128.png)",
+      "Simple line icon for Cultural category (icon-cultural.dim_128x128.png)",
+      "Simple line icon for Tech category (icon-tech.dim_128x128.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing UI text"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

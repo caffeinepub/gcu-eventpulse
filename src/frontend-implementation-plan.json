@@ -1,0 +1,653 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "GCU EventPulse MVP (frontend-only): themed dashboard + student views, auth, workflows, QR check-in, reporting",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Define and apply a cohesive non-blue/non-purple visual theme across all dashboard and student-facing views using Tailwind + shadcn patterns.",
+      "acceptanceCriteria": [
+        "All primary UI surfaces (auth, dashboard overview, event list/detail, create wizard, approvals, venues, registrations, check-in, reports, settings) share a consistent color/typography system",
+        "No default/random styling; buttons, tables, cards, badges, and forms look cohesive",
+        "Theme does not rely on blue/purple as the primary brand colors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme tokens (including shadcn token usage via CSS variables) to use a campus-oriented warm palette (non-blue/non-purple primary), and ensure consistent typography/spacing scales are available to all pages."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles defining the shadcn CSS variables (background/foreground/primary/etc + sidebar tokens) aligned to the chosen palette, and set base typography defaults to ensure consistent look across app surfaces."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a reusable layout component implementing consistent spacing, surfaces (cards/panels), and responsive sidebar + top header structure so all pages share the same layout patterns."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app composition that applies the global layout and routes so the theme/layout is consistently used across all views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement Internet Identity sign-in/out and role-based authorization gating with an admin-only UI to assign roles and view users.",
+      "acceptanceCriteria": [
+        "Users can sign in/out with Internet Identity",
+        "Backend stores user profiles keyed by Principal and includes role(s)",
+        "Unauthorized users cannot access restricted routes (e.g., Approvals requires Approver/Admin)",
+        "Admin can assign/change a user’s role via UI and it persists after refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Create a consolidated auth hook that composes Internet Identity state with React Query calls to fetch current user role/profile, and exposes helpers for route gating and logout cache clearing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a Login/Logout button UI wired to the existing Internet Identity provider and React Query cache clearing on logout (clear all cached application data). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup dialog to collect user name (and optional attendee metadata like USN/department/semester) and save it; avoid flashing by waiting for actor readiness + profile query completion. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/routing/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Add a wrapper that blocks unauthenticated users from seeing application data and enforces role-based access per route; show an Access Denied screen for unauthorized access."
+        },
+        {
+          "path": "frontend/src/pages/admin/UserAdminPage.tsx",
+          "operation": "create",
+          "description": "Create an admin-only page that lists all registered users and enables assigning/changing AppRole for a selected principal using backend calls; persist via refetch after mutation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire authentication flow (login/profile setup) and protect restricted routes (Approvals/Reports/Admin) with role gating; ensure logout clears query cache and returns user to auth entry."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build the dashboard shell with sidebar navigation, top header, and client-side routing with role-appropriate navigation (including Approvals pending badge).",
+      "acceptanceCriteria": [
+        "Sidebar matches the specified items and routes work without full page reloads",
+        "Approvals shows a numeric badge with the count of pending items for the current approver",
+        "Navigation items are hidden/disabled when the user role lacks access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/routes/appRoutes.tsx",
+          "operation": "create",
+          "description": "Define the main application routes: Dashboard Overview, My Events, Calendar, Venue Booking, Approvals, Reports, Settings; include route-level metadata for role requirements."
+        },
+        {
+          "path": "frontend/src/components/layout/SidebarNav.tsx",
+          "operation": "create",
+          "description": "Implement the sidebar navigation UI matching the specified items; conditionally render items based on current user's role; include a pending count badge for Approvals."
+        },
+        {
+          "path": "frontend/src/components/layout/TopHeader.tsx",
+          "operation": "create",
+          "description": "Implement the top header with app branding, notifications entry point, and account controls (including the login/logout button)."
+        },
+        {
+          "path": "frontend/src/hooks/usePendingApprovalsCount.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to fetch/compute the current user's pending approvals count (polling allowed if needed) for the sidebar badge display."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/OverviewPage.tsx",
+          "operation": "create",
+          "description": "Create the Dashboard (Overview) page scaffold to be rendered within the AppShell layout."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/MyEventsPage.tsx",
+          "operation": "create",
+          "description": "Create the My Events page scaffold to list/manage events accessible to the current manager/admin."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/CalendarPage.tsx",
+          "operation": "create",
+          "description": "Create the Calendar page scaffold for monthly event calendar viewing."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+          "operation": "create",
+          "description": "Create the Venue Booking page scaffold to view schedules and conflicts."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+          "operation": "create",
+          "description": "Create the Approvals page scaffold for approvers/admin to review and decide."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/ReportsPage.tsx",
+          "operation": "create",
+          "description": "Create the Reports page scaffold with role gating for Admin/Super Admin."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create a Settings page scaffold for profile/settings and developer tooling (including seed toggle UI if applicable)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AppShell + router so all dashboard pages render inside the shell and navigation works without full page reloads."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the Overview module with KPI cards, a monthly calendar widget for confirmed events, and a recent activity feed using backend data (poll where needed).",
+      "acceptanceCriteria": [
+        "KPI cards show correct values computed from backend data",
+        "Calendar shows events by date and distinguishes confirmed/approved/published events",
+        "Activity log lists recent actions (e.g., registration created, approval granted, venue booking created) in reverse chronological order"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDashboardOverview.ts",
+          "operation": "create",
+          "description": "Create React Query hooks that fetch the necessary backend data for KPI computations, calendar events, and recent activity (use polling for near-real-time updates where appropriate; no WebSockets)."
+        },
+        {
+          "path": "frontend/src/components/dashboard/KpiCards.tsx",
+          "operation": "create",
+          "description": "Create KPI card components (Total Active Events, Today's Check-ins, Pending Approvals, Total Budget Used) using cohesive shadcn/Tailwind styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MonthlyCalendar.tsx",
+          "operation": "create",
+          "description": "Create a lightweight monthly calendar widget component for confirmed/approved events with clear visual distinctions and accessible interaction patterns."
+        },
+        {
+          "path": "frontend/src/components/dashboard/ActivityFeed.tsx",
+          "operation": "create",
+          "description": "Create a recent activity log feed UI with reverse chronological ordering and graceful empty/loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/OverviewPage.tsx",
+          "operation": "modify",
+          "description": "Populate the Overview page with KPI cards, monthly calendar, and activity feed sourced from React Query hooks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build a multi-step Create New Event wizard for managers/admin with draft/save, submit-for-approval, banner image upload, venue selection with availability feedback, and budget request.",
+      "acceptanceCriteria": [
+        "Wizard supports Draft save and later edit",
+        "Submitting transitions status to Pending Approval and creates an approval request record",
+        "Banner image upload is supported with a documented max size and persists (stored in canister or as a stable reference)",
+        "Venue availability feedback is shown during selection based on collision checks"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/events/EventWizardPage.tsx",
+          "operation": "create",
+          "description": "Create the multi-step event creation wizard page with steps for details/type, schedule/venue, resources/equipment, and budget; enforce role gating for Event Manager/Admin; include save draft and submit actions."
+        },
+        {
+          "path": "frontend/src/components/events/EventWizardSteps.tsx",
+          "operation": "create",
+          "description": "Create wizard step components with consistent form patterns (shadcn form controls), validation, and navigation between steps. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/events/BannerImageUploader.tsx",
+          "operation": "create",
+          "description": "Implement banner image upload UI with documented max size and preview; use the blob-storage ExternalBlob representation for uploads/references and display via direct URL when available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useEventMutations.ts",
+          "operation": "create",
+          "description": "Add React Query mutations for creating/updating draft events and submitting for approval; ensure cache invalidation for My Events, Approvals counts, and notifications."
+        },
+        {
+          "path": "frontend/src/components/venues/VenueAvailabilityPicker.tsx",
+          "operation": "create",
+          "description": "Create a venue selection component that shows availability/conflict feedback for the selected date/time window based on backend-provided collision checks and venue status."
+        },
+        {
+          "path": "frontend/src/routes/appRoutes.tsx",
+          "operation": "modify",
+          "description": "Register the Create New Event wizard route under the dashboard navigation (visible only to Event Manager/Admin) and ensure it renders inside the AppShell."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Provide an Approvals UI for budget-threshold routed approvals: review proposals, filter/sort, approve/reject with comments, and reflect status changes.",
+      "acceptanceCriteria": [
+        "Creating/submitting an event generates the correct next approver role based on requested budget",
+        "Approver can approve or reject; decision is stored with timestamp and optional comment",
+        "Event status updates correctly (e.g., Pending Approval -> Approved/Published or back to Draft/Rejected per defined behavior)",
+        "Approvals list supports filtering by status and shows pending items first"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+          "operation": "modify",
+          "description": "Implement the approvals list UI with status filtering, pending-first ordering, and detail drawer/modal for review; enforce role gating for Approver/Admin."
+        },
+        {
+          "path": "frontend/src/components/approvals/ApprovalDecisionForm.tsx",
+          "operation": "create",
+          "description": "Create an approve/reject form with optional comment input and clear confirmation states using shadcn dialog/form components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useApprovals.ts",
+          "operation": "create",
+          "description": "Add React Query hooks and mutations for fetching approvable items for the current approver and submitting approval decisions; update caches so badge count and Overview KPI refresh."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement Venue Booking UI: view venue lists/schedules, highlight unavailable slots/conflicts, and provide admin-managed venue maintenance actions.",
+      "acceptanceCriteria": [
+        "Admin can CRUD venues (name, capacity, facilities)",
+        "Backend rejects event creation/update that causes a venue time overlap for the same venue",
+        "Venue Booking UI shows a schedule view and highlights conflicts or unavailable slots",
+        "At least one automated check is performed server-side (not only client-side)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+          "operation": "modify",
+          "description": "Implement Venue Booking page: venue category filters, schedules view, and visual conflict/unavailable highlighting based on backend data."
+        },
+        {
+          "path": "frontend/src/components/venues/VenueSchedule.tsx",
+          "operation": "create",
+          "description": "Create a schedule view component per venue/category showing bookings over time and indicating blocked/unavailable venues."
+        },
+        {
+          "path": "frontend/src/components/venues/VenueAdminPanel.tsx",
+          "operation": "create",
+          "description": "Add admin-only venue management UI for adding venues and updating venue status; keep create/edit/delete controls restricted to admin roles."
+        },
+        {
+          "path": "frontend/src/hooks/useVenues.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for listing venues by category/status and updating venue status; invalidate dependent queries used by the event wizard venue picker."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement registrations (audience & CRM) UI: attendee register/unregister, manager searchable registration table, CSV export, and bulk in-app reminders creation.",
+      "acceptanceCriteria": [
+        "Attendees can register/unregister for events according to event type rules (Open/Invite Only/Paid placeholder handled)",
+        "Event managers can view registrations in a table with search/filter",
+        "Export produces a downloadable CSV file compatible with Excel",
+        "Bulk reminders create in-app notification records visible to targeted users (no external SMS/email integration)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/events/EventDetailPage.tsx",
+          "operation": "create",
+          "description": "Create an event detail page with attendee register/unregister controls (including placeholder UX for Invite Only/Paid) and manager-only tabs for registrations and operations."
+        },
+        {
+          "path": "frontend/src/components/registrations/RegistrationsTable.tsx",
+          "operation": "create",
+          "description": "Create a searchable/filterable registrations table (Name, USN, Department, Semester) with pagination-friendly UI patterns using shadcn table components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/csv.ts",
+          "operation": "create",
+          "description": "Add CSV export utilities that generate a downloadable CSV compatible with Excel, used by registrations and reports exports."
+        },
+        {
+          "path": "frontend/src/components/registrations/BulkReminderDialog.tsx",
+          "operation": "create",
+          "description": "Create a bulk reminder dialog for event managers to compose a reminder and create in-app notification records for registrants (no external delivery). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRegistrations.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations to support registration actions, fetching registration lists, and creating reminder notifications; ensure mutations update Wallet/notifications counts."
+        },
+        {
+          "path": "frontend/src/routes/appRoutes.tsx",
+          "operation": "modify",
+          "description": "Register event detail routes so managers and attendees can navigate to event details from My Events and Campus Feed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement QR ticketing UI (display QR per registration), restricted scanner mode using device camera, and a check-in monitor with polling.",
+      "acceptanceCriteria": [
+        "Each successful registration has a scannable QR code (containing a signed/unguessable token or unique check-in id)",
+        "Scanner mode is restricted to authorized roles (Event Manager/Admin/assigned Volunteer)",
+        "Scanning a valid QR marks the registration as checked-in and prevents duplicate check-ins",
+        "Check-in Monitor shows checked-in count and a list of recent check-ins (near-real-time via polling, not WebSockets)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/checkin/ScannerModePage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Scanner Mode view restricted to authorized roles; integrate camera preview and QR scanning using the selected qr-code scanner hook. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/checkin/CheckInMonitorPage.tsx",
+          "operation": "create",
+          "description": "Create a Check-in Monitor page for an event showing total checked-in count and a list of recent check-ins; use React Query polling for near-real-time updates."
+        },
+        {
+          "path": "frontend/src/hooks/useCheckIns.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations to record check-ins and fetch check-ins by event; implement polling configuration for the monitor view."
+        },
+        {
+          "path": "frontend/src/components/checkin/QRScannerPanel.tsx",
+          "operation": "create",
+          "description": "Build a scanner panel UI that uses the qr-code/useQRScanner hook for scanning; handle camera errors, show explicit preview dimensions, and disable controls until ready. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/wallet/TicketQRCodeCard.tsx",
+          "operation": "create",
+          "description": "Create a ticket card UI that displays a per-registration QR payload (from backend-provided token/id), with clear status when already checked-in."
+        },
+        {
+          "path": "frontend/src/routes/appRoutes.tsx",
+          "operation": "modify",
+          "description": "Wire Scanner Mode and Check-in Monitor routes into the app (manager/volunteer gated), ensuring they are reachable from relevant event management screens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement Resource & Logistics UI: equipment requests and volunteer management (assign volunteers with role + shift) within event detail.",
+      "acceptanceCriteria": [
+        "Event detail includes a Resources tab listing requested equipment and assigned volunteers",
+        "Managers can add/update/remove equipment requests per event",
+        "Managers can assign volunteers with role + shift metadata and view them in a table"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/events/EventResourcesTab.tsx",
+          "operation": "create",
+          "description": "Add a Resources tab for event detail that contains equipment requests and volunteer assignments sections, gated to managers/admin."
+        },
+        {
+          "path": "frontend/src/components/resources/EquipmentRequestsEditor.tsx",
+          "operation": "create",
+          "description": "Create an editor UI for equipment requests (Mic, Projector, Podium etc.) supporting add/update/remove with consistent form patterns. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/volunteers/VolunteersTable.tsx",
+          "operation": "create",
+          "description": "Create a volunteer assignment table with add/edit/remove flows, capturing role and shift time metadata. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/events/EventDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Resources tab into the Event Detail page and connect it to React Query hooks for saving and refetching event resource data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Financial module UI: budget requested/approved amounts, expense tracking with invoice uploads, and warnings/enforcement display when exceeding approved budget.",
+      "acceptanceCriteria": [
+        "Event stores budget requested and approved amounts and currency",
+        "Approver/Admin can set approved budget after approval",
+        "Managers can add expenses (amount, description, invoice attachment)",
+        "UI shows totals and warns when expenses exceed approved budget; backend enforces a configurable rule (warn-only or hard-block, choose one and document it)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/finance/BudgetPanel.tsx",
+          "operation": "create",
+          "description": "Create a budget panel UI showing requested vs approved INR amounts; include admin/approver controls to set approved budget and manager visibility of remaining budget."
+        },
+        {
+          "path": "frontend/src/components/finance/ExpensesPanel.tsx",
+          "operation": "create",
+          "description": "Create an expenses list/editor with totals and warnings when exceeding approved budget; include invoice attachment upload using blob-storage ExternalBlob references. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useFinance.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for reading/updating budgets and expenses, including optimistic UI and cache invalidation for Overview KPIs and Reports."
+        },
+        {
+          "path": "frontend/src/pages/events/EventDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add a Finance tab/section to the Event Detail page and wire budget + expenses components with role-appropriate actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement Reports module UI for Admin/Super Admin with date range selection, summary views, and CSV export.",
+      "acceptanceCriteria": [
+        "Reports page allows selecting a date range",
+        "At least 3 report views are available: events summary, attendance summary, financial summary",
+        "Export of report data to CSV is supported"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Implement Reports page with date range picker, at least three views (events summary by status/category, attendance summary, financial summary), and CSV export actions; restrict to Admin/Super Admin."
+        },
+        {
+          "path": "frontend/src/components/reports/ReportsFilters.tsx",
+          "operation": "create",
+          "description": "Create a date range selection/filter panel with clear apply/reset behavior using shadcn form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reports/ReportCardsAndCharts.tsx",
+          "operation": "create",
+          "description": "Create cohesive reporting UI components (tables and simple charts using existing Tailwind/shadcn patterns) for the required report views."
+        },
+        {
+          "path": "frontend/src/hooks/useReports.ts",
+          "operation": "create",
+          "description": "Add React Query hooks that fetch and aggregate report data over a date range; use shared CSV utility for export formatting."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement responsive student-facing pages: Campus Feed, Event Details with registration, Wallet (QR tickets), Clubs follow pages, and post-event feedback ratings.",
+      "acceptanceCriteria": [
+        "All student-facing pages render well on mobile screen widths (responsive layout)",
+        "Feed lists upcoming/published events with banner/poster and key metadata",
+        "Wallet shows QR tickets for events the user registered for",
+        "Users can follow/unfollow clubs and filter feed by followed clubs",
+        "After an event is Completed (or after check-in), attendees can submit a rating/feedback that is visible to managers in event analytics"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/student/CampusFeedPage.tsx",
+          "operation": "create",
+          "description": "Create a mobile-first Campus Feed page listing upcoming/published events with banners/posters and key metadata; include filtering by followed clubs."
+        },
+        {
+          "path": "frontend/src/pages/student/WalletPage.tsx",
+          "operation": "create",
+          "description": "Create a Wallet page showing the user's QR tickets for registered events using the TicketQRCodeCard component."
+        },
+        {
+          "path": "frontend/src/pages/student/ClubsPage.tsx",
+          "operation": "create",
+          "description": "Create Clubs & Societies follow/unfollow pages, including a list view and a detail/follow view as required for filtering the feed."
+        },
+        {
+          "path": "frontend/src/components/feedback/FeedbackForm.tsx",
+          "operation": "create",
+          "description": "Create a post-event feedback rating form (and optional comment) shown only to eligible attendees (completed or checked-in) with clear submission states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useStudentExperience.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for student feed data, followed clubs state, wallet tickets, and feedback submission; ensure responsive UI uses consistent layout and avoids desktop-only assumptions."
+        },
+        {
+          "path": "frontend/src/routes/studentRoutes.tsx",
+          "operation": "create",
+          "description": "Define student-facing routes for Campus Feed, Event Details (reused), Wallet, and Clubs pages, designed for responsive navigation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire student-facing routes into the app and ensure responsive navigation access without introducing unnecessary new top-level pages beyond the required student views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Provide checked-in-only certificate download UI that generates a reproducible certificate (PDF or image) tied to backend-verifiable data.",
+      "acceptanceCriteria": [
+        "Only checked-in registrants can download a certificate for that event",
+        "Certificate includes attendee identity fields and event fields and a unique id",
+        "Generated certificate is reproducible and verifiable from backend data (id maps to record)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/certificates/CertificateDownloadCard.tsx",
+          "operation": "create",
+          "description": "Create a certificate download UI component that is shown only when the attendee is checked-in for the event; display certificate id and download action."
+        },
+        {
+          "path": "frontend/src/utils/certificates.ts",
+          "operation": "create",
+          "description": "Add frontend certificate rendering utilities (choose PDF or image generation client-side based on backend-provided verifiable fields), ensuring reproducible output for the same certificate id."
+        },
+        {
+          "path": "frontend/src/pages/events/EventDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire certificate availability into the attendee view of Event Detail (or Wallet), showing the download card only for checked-in users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add an in-app notifications center with unread count, list view, and mark-as-read behavior (in-app only).",
+      "acceptanceCriteria": [
+        "Submitting an event for approval creates an in-app notification for the targeted approver role/user",
+        "Users can view a notifications list and mark items read/unread",
+        "Unread count appears in the UI",
+        "No external email/push integration is required; notifications are in-app only"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/notifications/NotificationsBell.tsx",
+          "operation": "create",
+          "description": "Create a notifications bell/button in the top header showing unread count badge and opening the notifications center. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/notifications/NotificationsCenterPage.tsx",
+          "operation": "create",
+          "description": "Create a notifications center page with list display, read/unread states, and mark-as-read controls."
+        },
+        {
+          "path": "frontend/src/hooks/useNotifications.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations to fetch notifications, compute unread counts, and mark notifications read/unread; configure polling if needed for timely updates."
+        },
+        {
+          "path": "frontend/src/components/layout/TopHeader.tsx",
+          "operation": "modify",
+          "description": "Wire NotificationsBell into the top header and ensure unread counts update with React Query caching/invalidation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the notifications center route/view and ensure it is accessible from the header while still enforcing authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Enable optional local-development seeding of sample venues/clubs/events without overwriting existing data unless explicitly reset.",
+      "acceptanceCriteria": [
+        "When running locally, a developer can enable seeding and see sample venues/clubs/events in the UI",
+        "Seeding does not override existing data unless explicitly reset"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/dev/seedSampleData.ts",
+          "operation": "create",
+          "description": "Create a development-only seeding helper that can call backend capabilities to create sample venues/clubs/events when enabled, and can optionally perform a reset only when explicitly requested."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/SettingsPage.tsx",
+          "operation": "modify",
+          "description": "Add a developer-only section (e.g., gated by environment or explicit toggle) to run seeding and optional reset, and show current seeded state indicators."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Include required generated static image assets (logo, default banner, category icons) under frontend/public/assets/generated and reference them in the UI.",
+      "acceptanceCriteria": [
+        "All required generated images are placed under frontend/public/assets/generated and referenced in UI",
+        "If an event has no uploaded banner, the default banner is used",
+        "Category icons appear anywhere categories are listed (e.g., wizard, event cards)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/gcu-eventpulse-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static logo asset at frontend/public/assets/generated/gcu-eventpulse-logo.dim_512x512.png and ensure it is used for app branding in the header/login surfaces."
+        },
+        {
+          "path": "frontend/public/assets/generated/default-event-banner.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated default event banner asset at frontend/public/assets/generated/default-event-banner.dim_1600x600.png and ensure it is used when an event has no uploaded banner."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-sports.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated Sports category icon at frontend/public/assets/generated/icon-sports.dim_128x128.png and wire it into category display locations (wizard/category chips/cards)."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-cultural.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated Cultural category icon at frontend/public/assets/generated/icon-cultural.dim_128x128.png and wire it into category display locations (wizard/category chips/cards)."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-tech.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated Tech category icon at frontend/public/assets/generated/icon-tech.dim_128x128.png and wire it into category display locations (wizard/category chips/cards)."
+        },
+        {
+          "path": "frontend/src/components/assets/AppBrand.tsx",
+          "operation": "create",
+          "description": "Create a small branding component that references the generated logo asset and is reused in header/auth views to keep branding consistent."
+        },
+        {
+          "path": "frontend/src/components/events/EventCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable event card component that uses the default banner when no uploaded banner is present and shows the category icon; used in Campus Feed and My Events."
+        },
+        {
+          "path": "frontend/src/pages/student/CampusFeedPage.tsx",
+          "operation": "modify",
+          "description": "Update the feed to render EventCard so default banner fallback and category icons appear in the student-facing list."
+        },
+        {
+          "path": "frontend/src/pages/events/EventWizardPage.tsx",
+          "operation": "modify",
+          "description": "Update the event wizard to display category icons in the category selection UI and ensure banner preview falls back to frontend/public/assets/generated/default-event-banner.dim_1600x600.png when unset."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T03:08:55.784Z",
+  "summary": "Diff implements an initial dashboard shell with routing, Internet Identity login, basic user profile creation/editing, a super-admin user management UI to assign roles, and a partial Motoko backend with user profiles, venues, and check-in-related types/state. Many MVP modules (events lifecycle, approvals engine, registrations/QR, reports, notifications, student-facing views, seeding, etc.) are not implemented or are present only as mocked frontend data.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Implement core backend data models and APIs for: Venues, Events, Event Approvals, Registrations (RSVPs), Check-ins, Budgets/Expenses, Activity Log entries, Clubs/Societies, and Feedback; persist in single Motoko actor with upgrade-safe stable storage.",
+      "reason": "backend/main.mo only shows UserProfile/AppRole, Venue (partial fields), and CheckIn types plus in-memory Map/List state; no evidence of Events, Approvals, Registrations, Budgets/Expenses, Activity Log, Clubs, Feedback APIs or stable storage/upgrade patterns in the shown diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Approvals shows a numeric badge with the count of pending items for the current approver (from backend) and role-based nav hides/disables items appropriately.",
+      "reason": "Sidebar badge count is explicitly mocked (constant 3) with a comment indicating it should come from backend; no query hook for pending approvals count is shown.",
+      "evidence": [
+        "frontend/src/components/layout/SidebarNav.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Overview module KPI cards, monthly calendar widget for confirmed events, and recent activity log feed based on backend data.",
+      "reason": "OverviewPage uses mocked KPI, activity, and upcoming events arrays with comments saying they would come from backend; no backend queries are shown for these metrics.",
+      "evidence": [
+        "frontend/src/pages/dashboard/OverviewPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Event Creation & Management wizard with draft/save, submit for approval, banner upload with max size & persistence, venue collision availability feedback.",
+      "reason": "No event creation wizard route/page is added (only links to /events/create appear). No backend event APIs or banner upload handling is evidenced in the shown diff.",
+      "evidence": [
+        "frontend/src/pages/dashboard/MyEventsPage.tsx",
+        "frontend/src/pages/dashboard/OverviewPage.tsx",
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Approval workflow engine with budget-threshold routing and Approvals page wired to backend (approve/reject w/ comments, timestamps, status updates, filtering).",
+      "reason": "ApprovalsPage is entirely mock data and local state; no backend integration or routing logic is shown. Sidebar pending count is also mocked.",
+      "evidence": [
+        "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+        "frontend/src/components/layout/SidebarNav.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Venue booking with collision detection server-side; admin CRUD venues with capacity/facilities; venue schedule/conflict UI.",
+      "reason": "Backend Venue type shown lacks capacity/facilities; no event time overlap detection is evidenced. VenueBookingPage is routed but its implementation is not shown in the diff summary; backend only shows beginning of addVenue and venue maps.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Registrations/CRM: attendee register/unregister, searchable registration list (Name/USN/Department/Semester), CSV export, bulk in-app reminders recorded as notifications.",
+      "reason": "No registration models/APIs/hooks/pages are shown; no CSV export logic or notifications integration exists in the shown diff.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "QR ticketing and attendance tracking: per-registration QR, camera scanner mode, check-in monitor with polling, duplicate prevention, role restrictions (including volunteers).",
+      "reason": "No QR generation/scanner UI/routes exist in App.tsx; no registration token model is shown; useQueries.ts shows an incomplete check-in mutation but nothing about QR/scanner/monitor/polling.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Resources & logistics: equipment requests and volunteer management (create/assign/shift metadata) shown on event detail Resources tab.",
+      "reason": "No event detail/resources UI or backend models/APIs for equipment/volunteers are shown.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Financial module: budget requested/approved, expense tracking with invoice uploads, totals/warnings, and backend enforcement rule.",
+      "reason": "No budget/expense data models, APIs, or UI are present in the shown diff. ReportsPage contains mocked financial summary only.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/dashboard/ReportsPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Reports module backed by real data with date range filtering, at least 3 report views, and CSV export.",
+      "reason": "ReportsPage uses mocked summaries and the export handler only logs to console; no backend queries or CSV generation is shown.",
+      "evidence": [
+        "frontend/src/pages/dashboard/ReportsPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Student-facing responsive web pages: Campus Feed, event details + register, Wallet QR tickets, Clubs follow/unfollow + filtering, post-event feedback.",
+      "reason": "No student-facing routes/pages are added in App.tsx; no clubs/follow/feedback models or UI are shown.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Certificate generation for checked-in attendees with downloadable PDF/image, verifiable certificate id, backend mapping to record.",
+      "reason": "No certificate backend methods or frontend download UI is shown.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "In-app notifications center with create/read records, unread count in UI, mark read/unread, and notifications created on approval submission/reminders/etc.",
+      "reason": "TopHeader unread count is mocked (constant 2) and links to /notifications, but no notifications route/page/hooks/backend records are shown.",
+      "evidence": [
+        "frontend/src/components/layout/TopHeader.tsx",
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Seed sample data (venues, clubs, example events) for local dev, enabled without manual entry and not overriding existing data unless reset.",
+      "reason": "No seeding toggle/config or seed logic is shown in backend or frontend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Include required generated static image assets under frontend/public/assets/generated and reference them from UI (logo, default banner, category icons).",
+      "reason": "UI references the expected asset paths, but the diff summary does not show the actual image files being added under frontend/public/assets/generated (omitted files exist, but their paths/content are not evidenced).",
+      "evidence": [
+        "frontend/src/components/assets/AppBrand.tsx",
+        "frontend/src/pages/dashboard/MyEventsPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Access control initialization via a secret URL parameter (caffeineAdminToken) and calling a backend initializer method _initializeAccessControlWithSecret.",
+      "reason": "BuildRequest specifies Internet Identity auth and admin role assignment UI, but does not request a URL-secret-based admin bootstrap mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Mocked data and placeholder behavior for core modules (approvals, KPIs, calendar events, my events, unread notifications).",
+      "reason": "BuildRequest requires these views to be backed by backend data; the diff implements UI with explicit mock arrays and hardcoded counts instead.",
+      "evidence": [
+        "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+        "frontend/src/pages/dashboard/OverviewPage.tsx",
+        "frontend/src/pages/dashboard/CalendarPage.tsx",
+        "frontend/src/pages/dashboard/MyEventsPage.tsx",
+        "frontend/src/components/layout/SidebarNav.tsx",
+        "frontend/src/components/layout/TopHeader.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/assets/AppBrand.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/layout/SidebarNav.tsx",
+    "frontend/src/components/layout/TopHeader.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/admin/UserAdminPage.tsx",
+    "frontend/src/pages/auth/LoginPage.tsx",
+    "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+    "frontend/src/pages/dashboard/CalendarPage.tsx",
+    "frontend/src/pages/dashboard/MyEventsPage.tsx",
+    "frontend/src/pages/dashboard/OverviewPage.tsx",
+    "frontend/src/pages/dashboard/ReportsPage.tsx",
+    "frontend/src/pages/dashboard/SettingsPage.tsx",
+    "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

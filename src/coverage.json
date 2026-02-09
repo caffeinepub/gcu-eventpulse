@@ -1,0 +1,415 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T03:08:55.789Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 18,
+    "implemented": 11,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a coherent, consistent visual theme for the GCU EventPulse web app (dashboard + student-facing views) using Tailwind + shadcn components: choose a non-blue/non-purple campus-oriented palette, typography scale, spacing, and layout patterns (sidebar + top header), and apply it consistently across all pages.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement QR ticketing and attendance tracking: generate a per-registration QR code, provide a “Scanner mode” web view for authorized volunteers/managers to scan QR codes using the device camera, and record check-ins. Provide a Check-in Monitor page showing total scanned check-ins for an event.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/checkin/ScannerModePage.tsx",
+          "frontend/src/pages/checkin/CheckInMonitorPage.tsx",
+          "frontend/src/hooks/useCheckIns.ts",
+          "frontend/src/components/checkin/QRScannerPanel.tsx",
+          "frontend/src/components/wallet/TicketQRCodeCard.tsx",
+          "frontend/src/routes/appRoutes.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement Resource & Logistics: allow events to request equipment (Mic, Projector, Podium) and manage volunteers (create volunteers, assign to event, role, and shift time).",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/events/EventResourcesTab.tsx",
+          "frontend/src/components/resources/EquipmentRequestsEditor.tsx",
+          "frontend/src/components/volunteers/VolunteersTable.tsx",
+          "frontend/src/pages/events/EventDetailPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement Financial module: budget request per event (requested/approved amounts in INR), and expense tracking with invoice uploads and line items. Provide an approval/visibility flow so approvers/admin can set approved budget and managers can attach expenses up to the approved amount (with warnings when exceeding).",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/finance/BudgetPanel.tsx",
+          "frontend/src/components/finance/ExpensesPanel.tsx",
+          "frontend/src/hooks/useFinance.ts",
+          "frontend/src/pages/events/EventDetailPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Implement Reports module for Admin/Super Admin: basic reporting tables/charts for events by status/category, total registrations, total check-ins, and total budget used over a selected date range.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/ReportsPage.tsx",
+          "frontend/src/components/reports/ReportsFilters.tsx",
+          "frontend/src/components/reports/ReportCardsAndCharts.tsx",
+          "frontend/src/hooks/useReports.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/ReportsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Implement student-facing “Mobile app” features as responsive web pages: Campus Feed (scrollable list of upcoming events with posters), event details with register button, a Wallet page showing the user’s QR code(s)/tickets, Clubs & Societies follow pages, and post-event feedback ratings.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/student/CampusFeedPage.tsx",
+          "frontend/src/pages/student/WalletPage.tsx",
+          "frontend/src/pages/student/ClubsPage.tsx",
+          "frontend/src/components/feedback/FeedbackForm.tsx",
+          "frontend/src/hooks/useStudentExperience.ts",
+          "frontend/src/routes/studentRoutes.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement certificate generation for checked-in attendees: generate a downloadable participation certificate (PDF or image) containing attendee name/USN, event title/date, and a unique certificate id. Certificates must only be available to users who are marked checked-in.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/certificates/CertificateDownloadCard.tsx",
+          "frontend/src/utils/certificates.ts",
+          "frontend/src/pages/events/EventDetailPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add an in-app notifications center: create/read notification records (e.g., approval requested, event approved/rejected, reminders, event canceled/venue changed). Display unread count in the UI and allow marking notifications as read.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/notifications/NotificationsBell.tsx",
+          "frontend/src/pages/notifications/NotificationsCenterPage.tsx",
+          "frontend/src/hooks/useNotifications.ts",
+          "frontend/src/components/layout/TopHeader.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/TopHeader.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Seed the app with sample data (venues, a few clubs, and a few example events across categories/statuses) in a way that can be enabled for local development without requiring manual entry.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/dev/seedSampleData.ts",
+          "frontend/src/pages/dashboard/SettingsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Generate and include required static image assets for the app (logo, default event banner, and category icons) and render them from the frontend as static assets (not served through the backend).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/gcu-eventpulse-logo.dim_512x512.png",
+          "frontend/public/assets/generated/default-event-banner.dim_1600x600.png",
+          "frontend/public/assets/generated/icon-sports.dim_128x128.png",
+          "frontend/public/assets/generated/icon-cultural.dim_128x128.png",
+          "frontend/public/assets/generated/icon-tech.dim_128x128.png",
+          "frontend/src/components/assets/AppBrand.tsx",
+          "frontend/src/components/events/EventCard.tsx",
+          "frontend/src/pages/student/CampusFeedPage.tsx",
+          "frontend/src/pages/events/EventWizardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/gcu-eventpulse-logo.dim_512x512.png",
+          "frontend/public/assets/generated/default-event-banner.dim_1600x600.png",
+          "frontend/public/assets/generated/icon-sports.dim_128x128.png",
+          "frontend/public/assets/generated/icon-cultural.dim_128x128.png",
+          "frontend/public/assets/generated/icon-tech.dim_128x128.png",
+          "frontend/src/components/assets/AppBrand.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement role-based authentication and authorization using Internet Identity, supporting these roles: Super Admin, Event Manager, Approver, Attendee. Provide a simple admin-only UI to assign roles to principals and to view all registered users.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAuth.ts",
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "frontend/src/components/routing/ProtectedRoute.tsx",
+          "frontend/src/pages/admin/UserAdminPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "frontend/src/pages/admin/UserAdminPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement core backend data models and APIs for: Venues, Events, Event Approvals, Registrations (RSVPs), Check-ins, Budgets/Expenses, Activity Log entries, Clubs/Societies, and Feedback. Persist all state in the single Motoko actor and expose query/update methods needed by the frontend.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build the Dashboard shell with sidebar navigation and routing: Dashboard (Overview), My Events, Calendar, Venue Booking, Approvals (with pending count badge), Reports, Settings. Render role-appropriate navigation items (e.g., Approvals visible to Approver/Admin).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/routes/appRoutes.tsx",
+          "frontend/src/components/layout/SidebarNav.tsx",
+          "frontend/src/components/layout/TopHeader.tsx",
+          "frontend/src/hooks/usePendingApprovalsCount.ts",
+          "frontend/src/pages/dashboard/OverviewPage.tsx",
+          "frontend/src/pages/dashboard/MyEventsPage.tsx",
+          "frontend/src/pages/dashboard/CalendarPage.tsx",
+          "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+          "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+          "frontend/src/pages/dashboard/ReportsPage.tsx",
+          "frontend/src/pages/dashboard/SettingsPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/SidebarNav.tsx",
+          "frontend/src/components/layout/TopHeader.tsx",
+          "frontend/src/pages/dashboard/OverviewPage.tsx",
+          "frontend/src/pages/dashboard/MyEventsPage.tsx",
+          "frontend/src/pages/dashboard/CalendarPage.tsx",
+          "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+          "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+          "frontend/src/pages/dashboard/ReportsPage.tsx",
+          "frontend/src/pages/dashboard/SettingsPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement the Overview module (Home screen) with KPI cards, a monthly calendar widget for confirmed events, and a recent activity log feed based on backend data.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useDashboardOverview.ts",
+          "frontend/src/components/dashboard/KpiCards.tsx",
+          "frontend/src/components/dashboard/MonthlyCalendar.tsx",
+          "frontend/src/components/dashboard/ActivityFeed.tsx",
+          "frontend/src/pages/dashboard/OverviewPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/OverviewPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement Event Creation & Management: a multi-step “Create New Event” wizard for Event Managers/Admin with fields for title, description, banner image, category (Sports/Cultural/Tech), event type (Open/Invite Only/Paid), date/time, venue selection, facilities/equipment requested, and budget request. Allow saving as Draft and submitting for approval.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/events/EventWizardPage.tsx",
+          "frontend/src/components/events/EventWizardSteps.tsx",
+          "frontend/src/components/events/BannerImageUploader.tsx",
+          "frontend/src/hooks/useEventMutations.ts",
+          "frontend/src/components/venues/VenueAvailabilityPicker.tsx",
+          "frontend/src/routes/appRoutes.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement the Approval Workflow Engine in the backend and UI: route approvals based on budget threshold rule (IF requested budget > ₹10,000 THEN route to Dean ELSE route to Faculty Coordinator). Provide an Approvals page for approvers to review event proposals, approve/reject with comments, and update event status accordingly.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+          "frontend/src/components/approvals/ApprovalDecisionForm.tsx",
+          "frontend/src/hooks/useApprovals.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/ApprovalsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement Venue Booking and collision detection: maintain a master venue list (Admin-managed) and prevent two events from booking the same venue for overlapping time slots. Provide a Venue Booking page to view conflicts and venue schedules.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+          "frontend/src/components/venues/VenueSchedule.tsx",
+          "frontend/src/components/venues/VenueAdminPanel.tsx",
+          "frontend/src/hooks/useVenues.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/VenueBookingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement Audience & CRM: event registrations with a searchable registration list (Name, USN, Department, Semester), CSV export, and bulk in-app reminders (recorded as notification entries) to registrants for a given event.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/events/EventDetailPage.tsx",
+          "frontend/src/components/registrations/RegistrationsTable.tsx",
+          "frontend/src/utils/csv.ts",
+          "frontend/src/components/registrations/BulkReminderDialog.tsx",
+          "frontend/src/hooks/useRegistrations.ts",
+          "frontend/src/routes/appRoutes.tsx"
+        ],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/default-event-banner.dim_1600x600.png",
+    "frontend/public/assets/generated/gcu-eventpulse-logo.dim_512x512.png",
+    "frontend/public/assets/generated/icon-cultural.dim_128x128.png",
+    "frontend/public/assets/generated/icon-sports.dim_128x128.png",
+    "frontend/public/assets/generated/icon-tech.dim_128x128.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/camera/useCamera.ts",
+    "frontend/src/components/assets/AppBrand.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/layout/SidebarNav.tsx",
+    "frontend/src/components/layout/TopHeader.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/admin/UserAdminPage.tsx",
+    "frontend/src/pages/auth/LoginPage.tsx",
+    "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+    "frontend/src/pages/dashboard/CalendarPage.tsx",
+    "frontend/src/pages/dashboard/MyEventsPage.tsx",
+    "frontend/src/pages/dashboard/OverviewPage.tsx",
+    "frontend/src/pages/dashboard/ReportsPage.tsx",
+    "frontend/src/pages/dashboard/SettingsPage.tsx",
+    "frontend/src/pages/dashboard/VenueBookingPage.tsx",
+    "frontend/src/qr-code/useQRScanner.ts",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

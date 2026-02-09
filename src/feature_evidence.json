@@ -1,0 +1,262 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-coherent-consistent-visual-theme-for-the-gcu-eventpulse-web-app-dashboard-student-facing-views-using-tailwind-shadcn-components-choose-a-non-blue-non-purple-campus-oriented-palette-typography-scale-spacing-and-layout-patterns-sidebar-top-header-and-apply-it-consistently-across-all-pages",
+      "featureTitle": "Create a coherent, consistent visual theme for the GCU EventPulse web app (dashboard + student-facing views) using Tailwind + shadcn components: choose a non-blue/non-purple campus-oriented palette, typography scale, spacing, and layout patterns (sidebar + top header), and apply it consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-role-based-authentication-and-authorization-using-internet-identity-supporting-these-roles-super-admin-event-manager-approver-attendee-provide-a-simple-admin-only-ui-to-assign-roles-to-principals-and-to-view-all-registered-users",
+      "featureTitle": "Implement role-based authentication and authorization using Internet Identity, supporting these roles: Super Admin, Event Manager, Approver, Attendee. Provide a simple admin-only UI to assign roles to principals and to view all registered users.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/pages/admin/UserAdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-dashboard-shell-with-sidebar-navigation-and-routing-dashboard-overview-my-events-calendar-venue-booking-approvals-with-pending-count-badge-reports-settings-render-role-appropriate-navigation-items-e-g-approvals-visible-to-approver-admin",
+      "featureTitle": "Build the Dashboard shell with sidebar navigation and routing: Dashboard (Overview), My Events, Calendar, Venue Booking, Approvals (with pending count badge), Reports, Settings. Render role-appropriate navigation items (e.g., Approvals visible to Approver/Admin).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SidebarNav.tsx",
+        "frontend/src/components/layout/TopHeader.tsx",
+        "frontend/src/pages/dashboard/ApprovalsPage.tsx",
+        "frontend/src/pages/dashboard/CalendarPage.tsx",
+        "frontend/src/pages/dashboard/MyEventsPage.tsx",
+        "frontend/src/pages/dashboard/OverviewPage.tsx",
+        "frontend/src/pages/dashboard/ReportsPage.tsx",
+        "frontend/src/pages/dashboard/SettingsPage.tsx",
+        "frontend/src/pages/dashboard/VenueBookingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-overview-module-home-screen-with-kpi-cards-a-monthly-calendar-widget-for-confirmed-events-and-a-recent-activity-log-feed-based-on-backend-data",
+      "featureTitle": "Implement the Overview module (Home screen) with KPI cards, a monthly calendar widget for confirmed events, and a recent activity log feed based on backend data.",
+      "files": [
+        "frontend/src/pages/dashboard/OverviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-approval-workflow-engine-in-the-backend-and-ui-route-approvals-based-on-budget-threshold-rule-if-requested-budget-10-000-then-route-to-dean-else-route-to-faculty-coordinator-provide-an-approvals-page-for-approvers-to-review-event-proposals-approve-reject-with-comments-and-update-event-status-accordingly",
+      "featureTitle": "Implement the Approval Workflow Engine in the backend and UI: route approvals based on budget threshold rule (IF requested budget > ₹10,000 THEN route to Dean ELSE route to Faculty Coordinator). Provide an Approvals page for approvers to review event proposals, approve/reject with comments, and update event status accordingly.",
+      "files": [
+        "frontend/src/pages/dashboard/ApprovalsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-venue-booking-and-collision-detection-maintain-a-master-venue-list-admin-managed-and-prevent-two-events-from-booking-the-same-venue-for-overlapping-time-slots-provide-a-venue-booking-page-to-view-conflicts-and-venue-schedules",
+      "featureTitle": "Implement Venue Booking and collision detection: maintain a master venue list (Admin-managed) and prevent two events from booking the same venue for overlapping time slots. Provide a Venue Booking page to view conflicts and venue schedules.",
+      "files": [
+        "frontend/src/pages/dashboard/VenueBookingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-reports-module-for-admin-super-admin-basic-reporting-tables-charts-for-events-by-status-category-total-registrations-total-check-ins-and-total-budget-used-over-a-selected-date-range",
+      "featureTitle": "Implement Reports module for Admin/Super Admin: basic reporting tables/charts for events by status/category, total registrations, total check-ins, and total budget used over a selected date range.",
+      "files": [
+        "frontend/src/pages/dashboard/ReportsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-student-facing-mobile-app-features-as-responsive-web-pages-campus-feed-scrollable-list-of-upcoming-events-with-posters-event-details-with-register-button-a-wallet-page-showing-the-user-s-qr-code-s-tickets-clubs-societies-follow-pages-and-post-event-feedback-ratings",
+      "featureTitle": "Implement student-facing “Mobile app” features as responsive web pages: Campus Feed (scrollable list of upcoming events with posters), event details with register button, a Wallet page showing the user’s QR code(s)/tickets, Clubs & Societies follow pages, and post-event feedback ratings.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-in-app-notifications-center-create-read-notification-records-e-g-approval-requested-event-approved-rejected-reminders-event-canceled-venue-changed-display-unread-count-in-the-ui-and-allow-marking-notifications-as-read",
+      "featureTitle": "Add an in-app notifications center: create/read notification records (e.g., approval requested, event approved/rejected, reminders, event canceled/venue changed). Display unread count in the UI and allow marking notifications as read.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/TopHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-seed-the-app-with-sample-data-venues-a-few-clubs-and-a-few-example-events-across-categories-statuses-in-a-way-that-can-be-enabled-for-local-development-without-requiring-manual-entry",
+      "featureTitle": "Seed the app with sample data (venues, a few clubs, and a few example events across categories/statuses) in a way that can be enabled for local development without requiring manual entry.",
+      "files": [
+        "frontend/src/pages/dashboard/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-image-assets-for-the-app-logo-default-event-banner-and-category-icons-and-render-them-from-the-frontend-as-static-assets-not-served-through-the-backend",
+      "featureTitle": "Generate and include required static image assets for the app (logo, default event banner, and category icons) and render them from the frontend as static assets (not served through the backend).",
+      "files": [
+        "frontend/src/components/assets/AppBrand.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

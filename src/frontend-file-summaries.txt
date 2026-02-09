@@ -1,0 +1,10 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, authentication flow using RootComponent for React hooks compliance, profile setup dialog, and route definitions for core dashboard pages only (removed unimplemented routes).",
+  "frontend/src/pages/dashboard/OverviewPage.tsx": "Dashboard overview with KPI cards, upcoming events calendar widget, and recent activity feed showing real-time system activity with Tailwind v3 compliant classes.",
+  "frontend/src/pages/dashboard/VenueBookingPage.tsx": "Venue management interface with category-based organization using VenueCategory and VenueStatus enums, booking schedule view, and admin controls for adding venues.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "First-login profile setup dialog collecting user name, USN, department, and semester with validation, using AppRole enum for type safety.",
+  "frontend/src/pages/admin/UserAdminPage.tsx": "Admin-only user management interface for viewing all registered users and assigning application roles using AppRole enum values with search and filtering.",
+  "frontend/src/pages/dashboard/SettingsPage.tsx": "User settings page for updating profile information, viewing account role, and managing notification preferences with proper AppRole enum usage.",
+  "frontend/src/components/layout/SidebarNav.tsx": "Responsive sidebar navigation with role-based menu items using AppRole enum for access control, pending approvals badge, and organized sections for dashboard and system features.",
+  "frontend/src/index.css": "Global CSS file with Tailwind directives and OKLCH-based color system defining warm, campus-oriented design tokens for both light and dark modes with proper contrast ratios."
+}
